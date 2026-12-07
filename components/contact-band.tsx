@@ -36,7 +36,7 @@ export function ContactBand() {
                   href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hit group inline-flex items-center gap-1.5 h-10 px-4 rounded-full text-[14px] font-medium shadow-[inset_0_0_0_1px_rgb(31_27_22/0.25)] transition-[background-color,scale] duration-150 hover:bg-[#1f1b16]/8 active:scale-[0.96]"
+                  className="hit group inline-flex items-center gap-1.5 h-10 px-4 rounded-full bg-[#1f1b16] text-[#f4f4f1] text-[14px] font-medium transition-[opacity,scale] duration-150 hover:opacity-85 active:scale-[0.96]"
                 >
                   {link.label}
                   <svg className="arrow-nudge arrow-nudge--up size-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">

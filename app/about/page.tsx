@@ -26,7 +26,7 @@ export default function About() {
         </div>
       </PageSection>
 
-      <PageSection title="Experience" aside={<CvLink className="mt-1" />}>
+      <PageSection title="Experience" aside={<CvLink />}>
         <ExperienceList jobs={experience} />
       </PageSection>
 

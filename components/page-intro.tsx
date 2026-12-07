@@ -30,11 +30,12 @@ export function PageSection({
 }) {
   return (
     <section className="grid lg:grid-cols-12 gap-x-6 gap-y-6 border-t border-line pt-8 pb-16 sm:pb-20">
-      <div className="lg:col-span-4">
+      {/* The aside (e.g. View CV) sits on the heading's line, at the right */}
+      <div className="lg:col-span-4 flex items-center justify-between gap-4 self-start">
         <h2 className="font-display text-[28px] sm:text-[32px] leading-[1.1] font-medium tracking-[-0.02em]">
           <FlipText>{title}</FlipText>
         </h2>
-        {aside ? <div className="mt-3 text-[15px] leading-[1.55] text-fg-2">{aside}</div> : null}
+        {aside}
       </div>
       <div className="lg:col-span-8">{children}</div>
     </section>

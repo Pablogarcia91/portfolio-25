@@ -261,6 +261,12 @@ html.dark {
   transition: translate 150ms var(--ease-out), color 150ms ease;
 }
 
+/* Last visible row of a collapsed list: fades into the page to hint there is more */
+.fade-row {
+  mask-image: linear-gradient(to bottom, rgb(0 0 0 / 0.65), transparent 80%);
+  -webkit-mask-image: linear-gradient(to bottom, rgb(0 0 0 / 0.65), transparent 80%);
+}
+
 /* One-off staggered entrance for the home intro */
 @keyframes row-in {
   from {

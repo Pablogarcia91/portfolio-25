@@ -5,7 +5,8 @@ import { HeroVisual } from '@/components/hero-visual';
 import { WorkCard } from '@/components/work-card';
 import { SideProjectRows } from '@/components/side-project-rows';
 import { ContactBand } from '@/components/contact-band';
-import { CvLink, pill } from '@/components/cv-link';
+import { CvLink } from '@/components/cv-link';
+import { Expandable } from '@/components/expandable';
 import { selectedWork, experience, sideProjects } from '@/lib/content';
 
 const d = (ms: number) => ({ '--d': `${ms}ms` }) as React.CSSProperties;
@@ -68,34 +69,22 @@ export default function Home() {
 
       {/* Experience */}
       <section id="about" className="wrap pt-24 sm:pt-32">
-        <div className="grid lg:grid-cols-12 gap-x-6 gap-y-6">
-          <div className="lg:col-span-4">
-            <SectionTitle className="mb-0">Experience</SectionTitle>
-            <div className="mt-6 flex flex-col items-start gap-3">
-              <Link href="/about" className={`${pill} group`}>
-                Full experience
-                <span className="arrow-nudge arrow-nudge--right text-fg-3 group-hover:text-fg" aria-hidden="true">
-                  &rarr;
-                </span>
-              </Link>
-              <CvLink />
-            </div>
-          </div>
-          <div className="lg:col-span-8">
-            <ol className="border-t border-line">
-              {experience.slice(0, 4).map((job) => (
-                <li
-                  key={job.role + job.company}
-                  className="grid grid-cols-[1fr_auto] sm:grid-cols-[1fr_1fr_112px] gap-x-6 gap-y-0.5 py-4 border-b border-line"
-                >
-                  <span className="text-[15px] font-medium">{job.role}</span>
-                  <span className="text-[15px] text-fg-2 col-start-1 sm:col-start-2 row-start-2 sm:row-start-1">{job.company}</span>
-                  <span className="text-[14px] text-fg-3 tabular-nums text-right col-start-2 sm:col-start-3 row-start-1">{job.period}</span>
-                </li>
-              ))}
-            </ol>
-          </div>
+        <div className="mb-8 sm:mb-10 flex items-center justify-between gap-4">
+          <SectionTitle className="mb-0">Experience</SectionTitle>
+          <CvLink />
         </div>
+        <Expandable className="border-t border-line">
+          {experience.map((job) => (
+            <li
+              key={job.role + job.company}
+              className="grid grid-cols-[1fr_auto] sm:grid-cols-[1fr_1fr_112px] gap-x-6 gap-y-0.5 py-4 border-b border-line"
+            >
+              <span className="text-[15px] font-medium">{job.role}</span>
+              <span className="text-[15px] text-fg-2 col-start-1 sm:col-start-2 row-start-2 sm:row-start-1">{job.company}</span>
+              <span className="text-[14px] text-fg-3 tabular-nums text-right col-start-2 sm:col-start-3 row-start-1">{job.period}</span>
+            </li>
+          ))}
+        </Expandable>
       </section>
 
       {/* Side projects */}
