@@ -8,20 +8,20 @@ export default function About() {
     <main className="wrap pt-12 sm:pt-20 pb-8">
       <PageIntro title="About">
         <p>
-          Based in València 🥘🍊. I love finding and developing possible solutions to different problems to make
-          everyone’s life a little bit easier. Understand how to translate the needs of the user to digital products.
+          Based in València 🥘🍊. I like finding solutions that make people’s lives a little easier, and turning
+          what users need into digital products.
         </p>
       </PageIntro>
 
       <PageSection title="Background">
         <div className="grid md:grid-cols-2 gap-x-6 gap-y-4 text-[16px] leading-[1.6] text-fg-2">
           <p>
-            Throughout my career, I’ve had the opportunity to work with startups and established companies, helping
-            them turn complex problems into products people find easy to use.
+            I’ve worked with startups and established companies, helping them turn complex problems into products
+            people find easy to use.
           </p>
           <p>
-            Experience working in small and large teams. Different sectors and types of companies. Most importantly, I
-            feel comfortable in any type of environment based on a strong contribution to team culture.
+            I’ve been part of small and large teams in fintech, energy, marketplaces and education. I settle into new
+            teams quickly and care about adding to the way they work together.
           </p>
         </div>
       </PageSection>

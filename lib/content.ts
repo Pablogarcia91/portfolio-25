@@ -124,21 +124,21 @@ export const rotatingTexts = [
 export const sideProjects = [
   {
     title: 'Beat Weaver',
-    description: 'Cool keyboard to play around and make your own beats.',
+    description: 'A keyboard to play around with and make your own beats.',
     url: 'https://beaver-keyboard.vercel.app/',
     image: '/side-projects/keyboard-beaver.png',
     year: '2024',
   },
   {
     title: 'Financial Dictionary',
-    description: 'Learn and become familiar with financial terminologies.',
+    description: 'Get familiar with financial terms, one word at a time.',
     url: 'https://finance-dictionary.vercel.app/',
     image: '/side-projects/financial-dictionary.png',
     year: '2024',
   },
   {
     title: 'Flamingos Basketball',
-    description: 'Collect game statistics of my team and be open for all.',
+    description: 'Game stats for my basketball team, open to everyone.',
     url: 'https://www.flamingosbasketball.com',
     image: '/side-projects/flamingos-basketball.svg',
     year: '2023',
