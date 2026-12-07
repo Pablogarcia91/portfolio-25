@@ -1,12 +1,23 @@
 @import "tailwindcss";
-@import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-space-grotesk);
+  --font-sans: var(--font-text), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-bricolage), var(--font-text), ui-sans-serif, sans-serif;
+  --color-accent-ink: var(--v3-accent-ink);
+  --color-taronja: var(--v3-accent);
+  --color-raised: var(--v3-raised);
+  --color-card: var(--v3-card);
+  /* Site palette: use as text-fg, text-fg-2, bg-elevated, border-line… */
+  --color-fg: var(--v3-fg);
+  --color-fg-2: var(--v3-fg-2);
+  --color-fg-3: var(--v3-fg-3);
+  --color-bg: var(--v3-bg);
+  --color-elevated: var(--v3-elevated);
+  --color-line: var(--v3-line);
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -22,7 +33,6 @@
   --color-popover-foreground: var(--popover-foreground);
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
-  --color-card: var(--card);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -31,10 +41,20 @@
 
 :root {
   color-scheme: light;
-  --v3-fg: #111;
-  --v3-bg: #fafafa;
-  --v3-elevated: #eee;
-  --v3-elevated-hover: #e4e4e4;
+  /* Whitewash ramp (lime-washed walls in València), nearly neutral, three text roles */
+  --v3-bg: #f4f4f1;
+  --v3-card: #fbfbf9;
+  --v3-raised: #eaeae6;
+  --v3-elevated: #eaeae6;
+  --v3-fg: #1b1b19;
+  --v3-fg-2: #56564f;
+  --v3-fg-3: #6a6a63;
+  --v3-line: color-mix(in srgb, var(--v3-fg) 9%, transparent);
+  /* One accent: taronja. -ink is the shade used as text on light surfaces */
+  --v3-accent: #ff7a2f;
+  --v3-accent-ink: #b5470c;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-swap: cubic-bezier(0.2, 0, 0, 1);
   --radius: 0.625rem;
   --background: oklch(0.99 0 0);
   --foreground: oklch(0.15 0.004 49.25);
@@ -79,24 +99,190 @@
 }
 
 html.dark {
-  --v3-fg: #fafafa;
-  --v3-bg: #111;
-  --v3-elevated: #222;
-  --v3-elevated-hover: #2a2a2a;
+  --v3-bg: #151514;
+  --v3-card: #1b1b1a;
+  --v3-raised: #252523;
+  --v3-elevated: #252523;
+  --v3-fg: #ededea;
+  --v3-fg-2: #a9a9a3;
+  --v3-fg-3: #8e8e88;
+  --v3-accent: #ff8340;
+  --v3-accent-ink: #ff9a5e;
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
+  html {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+    scrollbar-color: color-mix(in srgb, var(--v3-fg) 22%, transparent) transparent;
+  }
   body {
     background-color: var(--v3-bg);
     color: var(--v3-fg);
+    caret-color: var(--v3-accent);
     transition: background-color 0.3s ease, color 0.3s ease;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--v3-accent) 35%, transparent);
+    color: var(--v3-fg);
+  }
+  a,
+  button {
     touch-action: manipulation;
+    text-underline-offset: 0.2em;
+  }
+  button {
+    user-select: none;
+    -webkit-user-select: none;
   }
   h1, h2, h3, h4, h5, h6 {
     text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 2px solid var(--v3-accent-ink);
+    outline-offset: 2px;
+  }
+  [id] {
+    scroll-margin-top: 4.5rem;
+  }
+}
+
+/* =============================================
+   Interface polish
+   ============================================= */
+
+/* Subtle 1px edge on screenshots so light UIs don't bleed into the page */
+.img-edge {
+  position: relative;
+}
+.img-edge::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  outline: 1px solid oklch(0 0 0 / 0.1);
+  outline-offset: -1px;
+  pointer-events: none;
+}
+.dark .img-edge::after {
+  outline-color: oklch(1 0 0 / 0.1);
+}
+
+/* Theme toggle icon cross-fade (scale .25→1, blur 4px→0) */
+.theme-icon {
+  position: absolute;
+  transition: opacity 200ms var(--ease-swap), scale 200ms var(--ease-swap), filter 200ms var(--ease-swap);
+}
+.theme-icon--sun,
+.dark .theme-icon--moon {
+  opacity: 0;
+  scale: 0.25;
+  filter: blur(4px);
+}
+.dark .theme-icon--sun {
+  opacity: 1;
+  scale: 1;
+  filter: blur(0);
+}
+
+/* Rotating bio text */
+.text-swap {
+  transition: opacity 250ms var(--ease-out), filter 250ms var(--ease-out), translate 250ms var(--ease-out);
+}
+.text-swap[data-visible="false"] {
+  opacity: 0;
+  filter: blur(4px);
+  translate: 0 -4px;
+}
+
+/* Nav underline that draws in from the left */
+.nav-link {
+  position: relative;
+  transition: color 150ms ease;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0.5rem;
+  right: 0.5rem;
+  bottom: 0.3rem;
+  height: 1px;
+  background: currentColor;
+  scale: 0 1;
+  transform-origin: right;
+  transition: scale 200ms var(--ease-out);
+}
+.nav-link[aria-current="page"]::after {
+  scale: 1 1;
+  transform-origin: left;
+}
+
+/* Inline text links: hairline at rest, ink line draws on hover */
+.text-link {
+  background-image: linear-gradient(currentColor, currentColor), linear-gradient(var(--v3-line), var(--v3-line));
+  background-size: 0% 1px, 100% 1px;
+  background-position: 0 100%, 0 100%;
+  background-repeat: no-repeat;
+  padding-bottom: 2px;
+  transition: background-size 250ms var(--ease-out), color 150ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .nav-link:hover::after {
+    scale: 1 1;
+    transform-origin: left;
+  }
+  .text-link:hover {
+    background-size: 100% 1px, 100% 1px;
+  }
+  .group:hover .arrow-nudge--right { translate: 3px 0; }
+  .group:hover .arrow-nudge--up { translate: 2px -2px; }
+  .lift:hover { translate: 0 -2px; }
+}
+
+/* Small controls keep their look but get a 44px-tall touch target */
+.hit {
+  position: relative;
+}
+.hit::before {
+  content: "";
+  position: absolute;
+  inset: -4px 0;
+}
+
+/* Arrow nudge inside links */
+.arrow-nudge {
+  display: inline-block;
+  transition: translate 150ms var(--ease-out), color 150ms ease;
+}
+
+/* One-off staggered entrance for the home intro */
+@keyframes row-in {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
+}
+.enter {
+  animation: row-in 420ms var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 40ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-icon,
+  .text-swap,
+  .nav-link::after,
+  .text-link,
+  .arrow-nudge {
+    transition: none;
+  }
+  .enter {
+    animation: none;
   }
 }
 
@@ -108,19 +294,6 @@ html.dark {
   scrollbar-width: none;
 }
 
-.carousel-centered {
-  padding-inline: max(1.5rem, calc((100vw - 1068px) / 2));
-}
-@media (min-width: 640px) {
-  .carousel-centered {
-    padding-inline: max(1.5rem, calc((100vw - 1308px) / 2));
-  }
-}
-@media (min-width: 768px) {
-  .carousel-centered {
-    padding-inline: max(2rem, calc((100vw - 1308px) / 2));
-  }
-}
 
 @keyframes flip-in {
   0% {
@@ -155,18 +328,22 @@ html.dark {
 }
 
 /* =============================================
-   transitions.dev — essential web transitions
+   transitions.dev: essential web transitions
    ============================================= */
 
-/* Page Transition */
-@view-transition {
-  navigation: auto;
+/* Page transition (React <ViewTransition> in app/template.tsx).
+   The chrome (header, footer, background) swaps without animating; only the page body
+   moves. The old page leaves quickly, the new one fades in just behind it. Inner
+   entrances (title flip, lead rise) carry the movement, so this stays opacity-only. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
 
 @keyframes t-page-in {
   from {
     opacity: 0;
-    transform: translateY(8px);
   }
 }
 
@@ -176,17 +353,25 @@ html.dark {
   }
 }
 
-::view-transition-new(root) {
-  animation: 280ms cubic-bezier(0.22, 1, 0.36, 1) both t-page-in;
+::view-transition-old(.page-exit) {
+  animation: 140ms ease-in both t-page-out;
 }
 
-::view-transition-old(root) {
-  animation: 180ms ease-in both t-page-out;
+::view-transition-new(.page-enter) {
+  animation: 260ms var(--ease-out) 80ms both t-page-in;
+}
+
+/* Theme switch: the new theme is revealed as a circle from the toggle (JS sets the
+   clip-path). Colour transitions are switched off so the edge of the circle is crisp. */
+.theme-vt *,
+.theme-vt *::before,
+.theme-vt *::after {
+  transition: none !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  ::view-transition-new(root),
-  ::view-transition-old(root) {
+  ::view-transition-old(.page-exit),
+  ::view-transition-new(.page-enter) {
     animation: none;
   }
 }
@@ -220,5 +405,142 @@ html.dark {
   .t-icon-in,
   .t-icon-out {
     animation: none;
+  }
+}
+
+/* =============================================
+   Layout + new visual system
+   ============================================= */
+
+/* One page container so every block shares the same left and right edge */
+@utility wrap {
+  width: 100%;
+  max-width: 1120px;
+  margin-inline: auto;
+  padding-inline: max(1.5rem, env(safe-area-inset-left));
+}
+@media (min-width: 768px) {
+  .wrap {
+    padding-inline: 2rem;
+  }
+}
+
+/* Project panels: a soft tint of the project's own colour, in both themes */
+.work-panel {
+  background-color: color-mix(in oklab, var(--hue) 24%, var(--v3-bg));
+}
+.dark .work-panel {
+  background-color: color-mix(in oklab, var(--hue) 16%, var(--v3-bg));
+}
+
+/* A screen cropped out of a mockup: rises from the panel's bottom edge */
+.screen {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px 12px 0 0;
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.06), 0 12px 32px rgb(31 27 22 / 0.12);
+}
+.screen > img {
+  position: absolute;
+  max-width: none;
+}
+
+/* Hero: one authored entrance. Text leads, the visual settles, the card lands last */
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 var(--rise, 12px);
+  }
+}
+@keyframes settle {
+  from {
+    opacity: 0;
+    scale: 0.98;
+  }
+}
+.rise {
+  animation: rise 640ms var(--ease-out) both;
+  animation-delay: var(--d, 0ms);
+}
+.settle {
+  animation: settle 900ms var(--ease-out) both;
+  animation-delay: var(--d, 0ms);
+}
+
+/* The orange band where the page ends */
+.band {
+  background-color: var(--v3-accent);
+  color: #1f1b16;
+  --v3-line: rgb(31 27 22 / 0.18);
+}
+.band ::selection {
+  background: rgb(31 27 22 / 0.18);
+}
+
+/* Live-time dot (signature): still, never pulsing */
+.dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--v3-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise,
+  .settle {
+    animation: none;
+  }
+  .lift {
+    transition: none;
+  }
+}
+
+
+.hero-panel {
+  background-color: color-mix(in oklab, var(--v3-accent) 20%, var(--v3-bg));
+}
+.dark .hero-panel {
+  background-color: color-mix(in oklab, var(--v3-accent) 11%, var(--v3-raised));
+}
+
+/* Header: a hairline fades in once the page scrolls under it (scroll-linked, no JS) */
+@keyframes header-edge {
+  from {
+    box-shadow: 0 1px 0 transparent;
+  }
+  to {
+    box-shadow: 0 1px 0 var(--v3-line);
+  }
+}
+@supports (animation-timeline: scroll()) {
+  .site-header {
+    animation: header-edge linear both;
+    animation-timeline: scroll();
+    animation-range: 0 48px;
+  }
+}
+
+/* Selected work: each screen slides up into its panel as the card scrolls into view.
+   Tied to scroll position, so it never replays or blocks anything. Browsers without
+   scroll timelines, and reduced motion, get the screen already in place. */
+@keyframes screen-rise {
+  from {
+    translate: 0 48px;
+  }
+}
+/* The timeline belongs to the panel (it clips, so it is its own scroll container and a
+   view() on the screen itself would never move). */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .work-panel {
+      view-timeline-name: --work-panel;
+    }
+    .work-panel > .screen {
+      animation: screen-rise cubic-bezier(0.33, 1, 0.68, 1) both;
+      animation-timeline: --work-panel;
+      animation-range: entry 0% cover 45%;
+    }
   }
 }

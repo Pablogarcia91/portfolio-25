@@ -31,9 +31,9 @@ const projects: Record<string, {
     duration: '6 months',
     tools: 'Figma · Protopie · Maze',
     image: '/selected-work/Vega.png',
-    overview: 'Vega Investments is an alternative investment platform operating in the UK. I led the end-to-end design of the core platform — a unified workspace where General Partners manage fund operations and Limited Partners track their portfolios in real time.',
-    context: 'Alternative investment management is an industry still largely running on spreadsheets, fragmented SaaS tools, and manual email threads. GPs need to track capital deployment, manage fund reporting, and communicate with dozens of LPs — all while maintaining compliance. LPs, on the other side, often have no live visibility into their portfolio.',
-    problem: 'The core tension: two very different users — GPs who need control and depth, LPs who need clarity and trust — sharing the same system. Every design decision had to serve both without compromising either. Previous attempts at unified platforms had failed by either overwhelming LPs with operational detail or leaving GPs without the granularity they needed.',
+    overview: 'Vega Investments is an alternative investment platform operating in the UK. I led the end-to-end design of the core platform: a unified workspace where General Partners manage fund operations and Limited Partners track their portfolios in real time.',
+    context: 'Alternative investment management is an industry still largely running on spreadsheets, fragmented SaaS tools, and manual email threads. GPs need to track capital deployment, manage fund reporting, and communicate with dozens of LPs, all while maintaining compliance. LPs, on the other side, often have no live visibility into their portfolio.',
+    problem: 'The core tension: two very different users sharing the same system: GPs who need control and depth, and LPs who need clarity and trust. Every design decision had to serve both without compromising either. Previous attempts at unified platforms had failed by either overwhelming LPs with operational detail or leaving GPs without the granularity they needed.',
     process: [
       {
         phase: '01',
@@ -43,7 +43,7 @@ const projects: Record<string, {
       {
         phase: '02',
         label: 'Architecture',
-        description: 'Defined the information architecture and jobs-to-be-done for each role. Established a dual-mode navigation pattern — same URL structure, role-contextual views.',
+        description: 'Defined the information architecture and jobs-to-be-done for each role. Established a dual-mode navigation pattern: same URL structure, role-contextual views.',
       },
       {
         phase: '03',
@@ -68,7 +68,7 @@ const projects: Record<string, {
       },
       {
         heading: 'Progressive disclosure for complex data',
-        body: 'Financial data is dense by nature. The dashboard surfaces the three metrics each user type cares about most, with deeper breakdowns available on demand — never upfront. This reduced cognitive load and improved first-time task success from 54% to 91%.',
+        body: 'Financial data is dense by nature. The dashboard surfaces the three metrics each user type cares about most, with deeper breakdowns available on demand, never upfront. This reduced cognitive load and improved first-time task success from 54% to 91%.',
       },
       {
         heading: 'LP Portal with real-time access',
@@ -94,7 +94,7 @@ const projects: Record<string, {
     tools: 'Figma · Maze',
     image: '/selected-work/Elmeunebot.png',
     overview: 'Battery management interface for an electric facility, optimizing energy storage operations and maximizing plant efficiency through real-time monitoring and control.',
-    context: 'Energy storage plants are becoming increasingly complex as battery technology scales. Operators need to manage charge cycles, predict degradation, and optimise for grid tariffs — all in real time, often with legacy SCADA systems as the only reference.',
+    context: 'Energy storage plants are becoming increasingly complex as battery technology scales. Operators need to manage charge cycles, predict degradation, and optimise for grid tariffs, all in real time, often with legacy SCADA systems as the only reference.',
     problem: 'The operators had no dedicated interface for battery management. Decisions were made from raw data exports and phone calls with the engineering team. Efficiency was left on the table because the right information wasn\'t available at the right moment.',
     process: [
       { phase: '01', label: 'Discovery', description: 'On-site visits to the facility. Shadowed 3 operators across different shift patterns to understand real-world workflows and pain points.' },
@@ -128,11 +128,11 @@ const projects: Record<string, {
     image: '/selected-work/Creditas.png',
     overview: 'User experience for a second-hand car marketplace in Brazil, streamlining the buying and selling process with speed and simplicity.',
     context: 'Brazil\'s used car market is one of the largest in the world but deeply fragmented. Creditas, known for its fintech products, was entering the market with a differentiated offer: transparent pricing, financing built in, and a trust layer backed by the Creditas brand.',
-    problem: 'The challenge was building trust fast. Used car transactions carry high anxiety — buyers fear hidden problems, sellers fear lowball offers. Every friction point in the flow amplifies that anxiety and kills conversion.',
+    problem: 'The challenge was building trust fast. Used car transactions carry high anxiety: buyers fear hidden problems, sellers fear lowball offers. Every friction point in the flow amplifies that anxiety and kills conversion.',
     process: [
       { phase: '01', label: 'Discovery', description: 'User interviews with 8 buyers and 6 sellers. Ran a competitive audit of OLX, iCarros, and Webmotors. Mapped the emotional journey for both sides of the transaction.' },
       { phase: '02', label: 'Architecture', description: 'Separate but connected flows for buyer and seller. Defined the handoff points where both parties interact.' },
-      { phase: '03', label: 'Design', description: '3 rounds of prototyping for the listing creation flow. Focused heavily on the pricing experience — the most anxiety-inducing step for sellers.' },
+      { phase: '03', label: 'Design', description: '3 rounds of prototyping for the listing creation flow. Focused heavily on the pricing experience, the most anxiety-inducing step for sellers.' },
       { phase: '04', label: 'Testing', description: 'A/B tested two pricing presentation formats with 200 users via Maze. Iterated on the vehicle condition input based on drop-off data.' },
       { phase: '05', label: 'Delivery', description: 'Phased launch: seller flow first, then buyer. Monitored with Hotjar heatmaps and session recordings for 6 weeks post-launch.' },
     ],
@@ -160,7 +160,7 @@ const projects: Record<string, {
     tools: 'Figma · Hotjar · Google Analytics',
     image: '/selected-work/Lucera.png',
     overview: 'Home energy dashboard for a consumption platform, empowering users to monitor, save, and optimise their household energy usage.',
-    context: 'Spain\'s energy market liberalisation created space for consumer-facing energy products. Lucera Energía needed to differentiate not on price alone but on the value of intelligence — giving customers a reason to engage with their energy data beyond just paying the bill.',
+    context: 'Spain\'s energy market liberalisation created space for consumer-facing energy products. Lucera Energía needed to differentiate not on price alone but on the value of intelligence, giving customers a reason to engage with their energy data beyond just paying the bill.',
     problem: 'Residential users had zero visibility into their consumption patterns. Bills arrived at the end of the month with no actionable insight. Customer service was flooded with billing queries that a clear dashboard could have answered automatically.',
     process: [
       { phase: '01', label: 'Discovery', description: 'Analysed 3 months of customer support tickets to identify the top 10 billing questions. Ran diary studies with 6 households.' },
@@ -195,39 +195,31 @@ export default function ProjectPage({ params }: { params: Promise<{ slug: string
   return (
     <main className="min-h-screen">
 
-      {/* Header */}
-      <div className="fixed top-0 left-0 right-0 z-50 bg-(--v3-bg)/90 backdrop-blur-sm">
-        <div className="max-w-2xl mx-auto px-6 md:px-8 py-4 flex justify-between items-center">
-          <Link href="/" className="text-sm font-medium hover:opacity-50 transition-opacity">
-            pgarciadesign
-          </Link>
-          <Link
-            href="/#work"
-            className="text-[13px] text-(--v3-fg)/40 hover:text-(--v3-fg) transition-colors"
-          >
-            ← Back
-          </Link>
-        </div>
-      </div>
-
-      <div className="max-w-2xl mx-auto px-6 md:px-8 pt-28 pb-24">
+      <div className="wrap pt-10 sm:pt-16 pb-24">
+        <div className="max-w-2xl">
+        <Link
+          href="/#work"
+          className="group inline-flex items-center gap-1.5 text-[13px] text-fg-2 hover:text-fg transition-colors mb-10"
+        >
+          <span className="arrow-nudge" aria-hidden="true">&larr;</span> All work
+        </Link>
 
         {/* Title block */}
         <section className="mb-12 sm:mb-14">
-          <span className="text-[11px] text-(--v3-fg)/25 tabular-nums block mb-4">{project.number}</span>
+          <span className="text-[11px] text-fg-3 tabular-nums block mb-4">{project.number}</span>
           <h1
             className="text-4xl sm:text-5xl leading-[1.1] mb-5"
             style={serif}
           >
             {project.title}
           </h1>
-          <p className="text-[15px] leading-relaxed text-(--v3-fg)/55 max-w-lg">
+          <p className="text-[15px] leading-relaxed text-fg-2 max-w-lg">
             {project.overview}
           </p>
         </section>
 
         {/* Metadata strip */}
-        <section className="grid grid-cols-2 sm:grid-cols-4 gap-x-6 gap-y-5 mb-12 sm:mb-14 py-6 border-t border-b border-(--v3-fg)/8">
+        <section className="grid grid-cols-2 sm:grid-cols-4 gap-x-6 gap-y-5 mb-12 sm:mb-14 py-6 border-t border-b border-line">
           {[
             { label: 'Client', value: project.client },
             { label: 'Year', value: project.year },
@@ -235,14 +227,14 @@ export default function ProjectPage({ params }: { params: Promise<{ slug: string
             { label: 'Duration', value: project.duration },
           ].map((item) => (
             <div key={item.label}>
-              <p className="text-[10px] uppercase tracking-[0.15em] text-(--v3-fg)/30 mb-1">{item.label}</p>
+              <p className="text-[10px] uppercase tracking-[0.15em] text-fg-3 mb-1">{item.label}</p>
               <p className="text-[13px]">{item.value}</p>
             </div>
           ))}
         </section>
 
         {/* Hero image */}
-        <div className="aspect-video rounded-xl overflow-hidden bg-(--v3-elevated) mb-14 sm:mb-20">
+        <div className="aspect-video rounded-xl overflow-hidden bg-elevated mb-14 sm:mb-20">
           <Image
             src={project.image}
             alt={project.title}
@@ -257,10 +249,10 @@ export default function ProjectPage({ params }: { params: Promise<{ slug: string
         {/* Context */}
         <section className="mb-12 sm:mb-16">
           <div className="flex items-baseline gap-4 mb-5">
-            <span className="text-[11px] text-(--v3-fg)/20 tabular-nums shrink-0">01</span>
+            <span className="text-[11px] text-fg-3 tabular-nums shrink-0">01</span>
             <h2 className="text-lg" style={serif}>Context</h2>
           </div>
-          <p className="text-[14px] sm:text-[15px] leading-[1.75] text-(--v3-fg)/60 sm:ml-8">
+          <p className="text-[14px] sm:text-[15px] leading-[1.75] text-fg-2 sm:ml-8">
             {project.context}
           </p>
         </section>
@@ -268,10 +260,10 @@ export default function ProjectPage({ params }: { params: Promise<{ slug: string
         {/* Problem */}
         <section className="mb-12 sm:mb-16">
           <div className="flex items-baseline gap-4 mb-5">
-            <span className="text-[11px] text-(--v3-fg)/20 tabular-nums shrink-0">02</span>
+            <span className="text-[11px] text-fg-3 tabular-nums shrink-0">02</span>
             <h2 className="text-lg" style={serif}>The Problem</h2>
           </div>
-          <p className="text-[14px] sm:text-[15px] leading-[1.75] text-(--v3-fg)/60 sm:ml-8">
+          <p className="text-[14px] sm:text-[15px] leading-[1.75] text-fg-2 sm:ml-8">
             {project.problem}
           </p>
         </section>
@@ -279,18 +271,18 @@ export default function ProjectPage({ params }: { params: Promise<{ slug: string
         {/* Process */}
         <section className="mb-12 sm:mb-16">
           <div className="flex items-baseline gap-4 mb-8">
-            <span className="text-[11px] text-(--v3-fg)/20 tabular-nums shrink-0">03</span>
+            <span className="text-[11px] text-fg-3 tabular-nums shrink-0">03</span>
             <h2 className="text-lg" style={serif}>Process</h2>
           </div>
           <div className="sm:ml-8">
             {project.process.map((step, i) => (
-              <div key={i} className="flex gap-5 border-t border-(--v3-fg)/8 py-5 last:border-b">
-                <span className="text-[11px] text-(--v3-fg)/20 tabular-nums shrink-0 mt-0.5 w-6">
+              <div key={i} className="flex gap-5 border-t border-line py-5 last:border-b">
+                <span className="text-[11px] text-fg-3 tabular-nums shrink-0 mt-0.5 w-6">
                   {step.phase}
                 </span>
                 <div>
                   <p className="text-sm font-medium mb-1">{step.label}</p>
-                  <p className="text-[13px] leading-relaxed text-(--v3-fg)/50">{step.description}</p>
+                  <p className="text-[13px] leading-relaxed text-fg-2">{step.description}</p>
                 </div>
               </div>
             ))}
@@ -298,7 +290,7 @@ export default function ProjectPage({ params }: { params: Promise<{ slug: string
         </section>
 
         {/* Screen placeholder */}
-        <div className="mb-12 sm:mb-16 aspect-video rounded-xl overflow-hidden bg-(--v3-elevated) relative flex items-center justify-center">
+        <div className="mb-12 sm:mb-16 aspect-video rounded-xl overflow-hidden bg-elevated relative flex items-center justify-center">
           <div
             className="absolute inset-0 opacity-20"
             style={{
@@ -307,33 +299,33 @@ export default function ProjectPage({ params }: { params: Promise<{ slug: string
             }}
           />
           <div className="relative text-center">
-            <p className="text-[11px] uppercase tracking-[0.15em] text-(--v3-fg)/25 mb-1">Screens</p>
-            <p className="text-[13px] text-(--v3-fg)/20" style={serif}>Available under NDA</p>
+            <p className="text-[11px] uppercase tracking-[0.15em] text-fg-3 mb-1">Screens</p>
+            <p className="text-[13px] text-fg-3" style={serif}>Available under NDA</p>
           </div>
         </div>
 
         {/* Solution */}
         <section className="mb-12 sm:mb-16">
           <div className="flex items-baseline gap-4 mb-8">
-            <span className="text-[11px] text-(--v3-fg)/20 tabular-nums shrink-0">04</span>
+            <span className="text-[11px] text-fg-3 tabular-nums shrink-0">04</span>
             <h2 className="text-lg" style={serif}>The Solution</h2>
           </div>
           <div className="sm:ml-8 space-y-6">
             {project.solution.map((item, i) => (
               <div key={i}>
                 <p className="text-sm font-medium mb-1.5">{item.heading}</p>
-                <p className="text-[14px] leading-[1.75] text-(--v3-fg)/55">{item.body}</p>
+                <p className="text-[14px] leading-[1.75] text-fg-2">{item.body}</p>
               </div>
             ))}
           </div>
         </section>
 
-        {/* Second placeholder — two screens */}
+        {/* Second placeholder: two screens */}
         <div className="mb-12 sm:mb-16 grid grid-cols-2 gap-3">
           {[0, 1].map((i) => (
             <div
               key={i}
-              className="aspect-video rounded-lg bg-(--v3-elevated) relative flex items-center justify-center overflow-hidden"
+              className="aspect-video rounded-lg bg-elevated relative flex items-center justify-center overflow-hidden"
             >
               <div
                 className="absolute inset-0 opacity-10"
@@ -342,7 +334,7 @@ export default function ProjectPage({ params }: { params: Promise<{ slug: string
                   backgroundSize: '20px 20px',
                 }}
               />
-              <p className="relative text-[10px] uppercase tracking-widest text-(--v3-fg)/20">NDA</p>
+              <p className="relative text-[10px] uppercase tracking-widest text-fg-3">NDA</p>
             </div>
           ))}
         </div>
@@ -350,31 +342,31 @@ export default function ProjectPage({ params }: { params: Promise<{ slug: string
         {/* Impact */}
         <section className="mb-10 sm:mb-14">
           <div className="flex items-baseline gap-4 mb-8">
-            <span className="text-[11px] text-(--v3-fg)/20 tabular-nums shrink-0">05</span>
+            <span className="text-[11px] text-fg-3 tabular-nums shrink-0">05</span>
             <h2 className="text-lg" style={serif}>Impact</h2>
           </div>
           <div className="sm:ml-8 grid grid-cols-2 sm:grid-cols-4 gap-6">
             {project.impact.map((item, i) => (
               <div key={i}>
                 <p className="text-2xl sm:text-3xl mb-1" style={serif}>{item.value}</p>
-                <p className="text-[12px] text-(--v3-fg)/40 leading-snug">{item.label}</p>
+                <p className="text-[12px] text-fg-3 leading-snug">{item.label}</p>
               </div>
             ))}
           </div>
         </section>
 
-        <p className="text-[12px] text-(--v3-fg)/25 mb-14 sm:mb-20 sm:ml-8">
-          Tools — {project.tools}
+        <p className="text-[12px] text-fg-3 mb-14 sm:mb-20 sm:ml-8">
+          Tools: {project.tools}
         </p>
 
         {/* Next project */}
-        <section className="border-t border-(--v3-fg)/8 pt-10">
-          <p className="text-[11px] uppercase tracking-[0.15em] text-(--v3-fg)/25 mb-6">Next project</p>
+        <section className="border-t border-line pt-10">
+          <p className="text-[11px] uppercase tracking-[0.15em] text-fg-3 mb-6">Next project</p>
           <Link
             href={`/work/${project.next.slug}`}
             className="group flex items-center gap-5"
           >
-            <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-lg overflow-hidden bg-(--v3-elevated) shrink-0">
+            <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-lg overflow-hidden bg-elevated shrink-0">
               <Image
                 src={project.next.image}
                 alt={project.next.title}
@@ -385,24 +377,17 @@ export default function ProjectPage({ params }: { params: Promise<{ slug: string
               />
             </div>
             <div className="flex-1 min-w-0">
-              <p className="text-xl group-hover:opacity-60 transition-opacity" style={serif}>
+              <p className="text-xl " style={serif}>
                 {project.next.title}
               </p>
-              <p className="text-[13px] text-(--v3-fg)/35">{project.next.client}</p>
+              <p className="text-[13px] text-fg-3">{project.next.client}</p>
             </div>
-            <span className="text-(--v3-fg)/30 group-hover:text-(--v3-fg) group-hover:translate-x-1 transition-all">
+            <span aria-hidden="true" className="text-fg-3 group-hover:text-fg arrow-nudge arrow-nudge--right">
               →
             </span>
           </Link>
         </section>
-
-        {/* Footer */}
-        <footer className="mt-16 pt-8 border-t border-(--v3-fg)/8">
-          <p className="text-[11px] text-(--v3-fg)/25">
-            © {new Date().getFullYear()} Pablo García
-          </p>
-        </footer>
-
+        </div>
       </div>
     </main>
   );
