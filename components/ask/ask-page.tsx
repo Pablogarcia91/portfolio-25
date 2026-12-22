@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { AnswerBlock, WorkTiles } from '@/components/ask/blocks';
 import { Chip } from '@/components/ask/chip';
+import { AskFooter } from '@/components/ask/footer';
 import { Greeting } from '@/components/ask/greeting';
 import { Polaroid } from '@/components/ask/polaroid';
 import { Composer } from '@/components/ask/composer';
@@ -158,6 +159,8 @@ export function AskPage({ hello, intro }: { hello: number; intro: number }) {
           </div>
         </main>
       )}
+
+      <AskFooter />
     </div>
   );
 }

@@ -72,8 +72,21 @@ html:has(.ask) { color-scheme: dark; scrollbar-color: #5b5b58 transparent; }
 /* Tailwind leaves the arrow cursor on buttons */
 .ask button:not(:disabled) { cursor: pointer; }
 
+/* Footer: a quiet dark bar under a white hairline, so it reads over any colour of the heat */
+.ask-foot {
+  position: relative; display: flex; align-items: center; justify-content: space-between; gap: 8px 24px; min-height: 72px;
+  padding: 10px clamp(20px, 4vw, 48px) max(10px, env(safe-area-inset-bottom));
+  border-top: 1px solid rgb(255 255 255 / 0.4); background: rgb(28 28 28 / 0.82); font-size: 14px;
+}
+.ask-foot p { color: var(--ink-2); }
+.ask-foot p span:first-child { color: var(--ink); font-weight: 600; }
+.ask-foot p span + span::before { content: "·"; margin-inline: 4px 8px; }
+.ask-foot ul { display: flex; gap: 4px; margin-right: -12px; }
+.ask-foot a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 99px; transition: color 200ms, background-color 200ms; }
+.ask-foot svg { stroke-width: 1.75; }
+
 /* Page not found */
-.ask-lost { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; min-height: 100dvh; padding: 40px 20px; text-align: center; }
+.ask-lost { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; min-height: calc(100dvh - 73px); padding: 40px 20px; text-align: center; }
 .ask-lost h1 { font-family: var(--poster); font-stretch: 75%; font-weight: 800; font-size: clamp(3rem, 12vw, 7.5rem); line-height: 0.9; letter-spacing: -0.012em; }
 .ask-lost p { max-width: 26em; font-size: 19px; text-wrap: balance; }
 
@@ -112,18 +125,29 @@ html:has(.ask) { color-scheme: dark; scrollbar-color: #5b5b58 transparent; }
 .ask-work { width: 100%; max-width: 1344px; margin-top: 44px; }
 
 /* Instant photo. The outer box never moves, so the hover can't flicker while it turns */
-.ask-polaroid { flex: none; width: var(--photo); aspect-ratio: 1 / 1.42; perspective: 1100px; }
+.ask-polaroid { flex: none; width: var(--photo); aspect-ratio: 1 / 1.42; perspective: 1100px; position: relative; z-index: 5; }
 .ask-polaroid-card {
-  position: relative; width: 100%; height: 100%; transform-style: preserve-3d; rotate: -5deg;
-  transition: transform 700ms cubic-bezier(0.3, 1.25, 0.5, 1), rotate 700ms var(--ease-out);
+  position: relative; width: 100%; height: 100%; transform-style: preserve-3d;
+  /* All in one property: the compiler merges separate scale and rotate into it, and overrides then break */
+  transform: scale(1) rotateY(0deg) rotate(-5deg);
+  transition: transform 700ms cubic-bezier(0.3, 1.25, 0.5, 1);
 }
-[data-turned="true"] > .ask-polaroid-card { transform: rotateY(180deg); rotate: 3deg; }
+[data-turned="true"] > .ask-polaroid-card { transform: scale(1) rotateY(180deg) rotate(5deg); }
 .ask-polaroid-front, .ask-polaroid-back {
   position: absolute; inset: 0; border-radius: 5px; background: #f7f5ef; backface-visibility: hidden; -webkit-backface-visibility: hidden;
   box-shadow: 0 2px 4px rgb(0 0 0 / 0.3), 0 18px 40px rgb(0 0 0 / 0.45);
 }
-.ask-polaroid-front { display: flex; align-items: flex-start; padding: 6% 6% 0; }
+.ask-polaroid-front { display: flex; align-items: flex-start; padding: 6% 6% 0; container-type: inline-size; }
 .ask-polaroid-front img { width: 100%; aspect-ratio: 1 / 1.2; object-fit: cover; object-position: 50% 62%; border-radius: 2px; }
+/* The whole foot of the print is the button, not just the word */
+.ask-polaroid-word {
+  position: absolute; inset: auto 0 0; height: 21.4%; padding-bottom: 2%; color: #1c1c1c;
+  font-family: var(--font-pen), var(--font-text), cursive; font-size: 19cqw; line-height: 1; letter-spacing: 0.01em; rotate: -2deg;
+}
+.ask .ask-polaroid-word:focus-visible { outline-color: #1c1c1c; outline-offset: -6px; }
+.ask-polaroid-close { position: absolute; top: 4px; right: 4px; display: none; place-items: center; width: 44px; height: 44px; }
+.ask .ask-polaroid-close:focus-visible { outline-color: #1c1c1c; outline-offset: -6px; }
+@media (hover: none), (max-width: 760px) { .ask-polaroid-close { display: grid; } }
 .ask-polaroid-back {
   display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px;
   padding: 9%; color: #1c1c1c; transform: rotateY(180deg); font-size: clamp(13px, 1.05vw, 15px); line-height: 1.3;
@@ -422,6 +446,7 @@ li:nth-child(4) > .ask-tile .ask-tile-icons { animation-delay: -3.4s; }
 .ask-story-text li { font-size: 34px; line-height: 1.02; }
 
 @media (hover: hover) {
+  .ask-foot a:hover { background: var(--lime); color: #1c1c1c; }
   .ask-tile:hover { translate: 0 -6px; box-shadow: 0 0 0 3px var(--lime), 0 18px 36px rgb(0 0 0 / 0.4); }
   .ask-tile:hover .ask-tile-title { color: var(--lime); }
   .ask-tile:hover .ask-tile-extra { opacity: 1; scale: 1; translate: -105% -40%; }
@@ -450,7 +475,15 @@ li:nth-child(4) > .ask-tile .ask-tile-icons { animation-delay: -3.4s; }
   .ask-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 }
 @media (max-width: 760px) {
-  .ask-home { --photo: 104px; padding-top: 12px; }
+  .ask-home { --photo: 124px; padding-top: 12px; }
+  /* The print is laid out at reading size and shown at half; turning it over brings it to full size */
+  .ask-polaroid-card { position: absolute; left: calc(50% - 124px); top: 0; width: 248px; height: auto; aspect-ratio: 1 / 1.42; transform: scale(0.5) rotateY(0deg) rotate(-5deg); transform-origin: 50% 0; }
+  [data-turned="true"] > .ask-polaroid-card { transform: scale(1) rotateY(180deg) rotate(3deg); }
+  .ask-polaroid-back { padding: 24px; font-size: 17px; }
+  .ask-polaroid-back a { padding: 11px 0; }
+  .ask-lost { min-height: calc(100dvh - 116px); }
+  .ask-foot { flex-direction: column; justify-content: center; padding-block: 16px max(12px, env(safe-area-inset-bottom)); }
+  .ask-foot ul { margin-right: 0; gap: 12px; }
   .ask-title { flex-direction: column; gap: 24px; }
   .ask-title h1 { text-align: center; }
   .ask-title h1 > span:first-child { font-size: clamp(3rem, 15.5vw, 6rem); }

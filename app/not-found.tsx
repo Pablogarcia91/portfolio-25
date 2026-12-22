@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { AskFooter } from '@/components/ask/footer';
 import { AskShell } from '@/components/ask/shell';
 import { ThermalField } from '@/components/ask/thermal-field';
 
@@ -12,6 +13,7 @@ export default function NotFound() {
           <p>I can answer almost anything, but not where this page went.</p>
           <Link href="/" className="ask-primary">Back to home</Link>
         </main>
+        <AskFooter />
       </div>
     </AskShell>
   );
