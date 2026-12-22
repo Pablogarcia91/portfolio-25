@@ -1,0 +1,23 @@
+// The Office, for the chat
+export const officeQuotes = [
+  { quote: "That's what she said.", character: "Michael Scott" },
+  { quote: "I'm not superstitious, but I am a little stitious.", character: "Michael Scott" },
+  { quote: "I am Beyoncé, always.", character: "Michael Scott" },
+  { quote: "I DECLARE BANKRUPTCY!", character: "Michael Scott" },
+  { quote: "Bears. Beets. Battlestar Galactica.", character: "Jim Halpert" },
+  { quote: "I'm an early bird and a night owl. So I'm wise and I have worms.", character: "Michael Scott" },
+  { quote: "Would I rather be feared or loved? Easy. Both. I want people to be afraid of how much they love me.", character: "Michael Scott" },
+  { quote: "I talk a lot, so I've learned to tune myself out.", character: "Kelly Kapoor" },
+  { quote: "I wish there was a way to know you're in the good old days before you've actually left them.", character: "Andy Bernard" },
+  { quote: "The worst thing about prison was the dementors.", character: "Michael Scott" },
+  { quote: "If I don't have some cake soon, I might die.", character: "Stanley Hudson" },
+  { quote: "Whenever I'm about to do something, I think, 'Would an idiot do that?' And if they would, I do not do that thing.", character: "Dwight Schrute" },
+  { quote: "I stopped caring a long time ago.", character: "Creed Bratton" },
+  { quote: "I feel like all my kids grew up and then they married each other. It's every parent's dream.", character: "Michael Scott" },
+  { quote: "Why are you the way that you are?", character: "Michael Scott" },
+  { quote: "Fool me once, strike one, but fool me twice... strike three.", character: "Michael Scott" },
+  { quote: "You miss 100% of the shots you don't take. (Wayne Gretzky)", character: "Michael Scott" },
+  { quote: "I am running away from my responsibilities. And it feels good.", character: "Michael Scott" },
+  { quote: "Sometimes I'll start a sentence and I don't even know where it's going. I just hope I find it along the way.", character: "Michael Scott" },
+  { quote: "Identity theft is not a joke, Jim! Millions of families suffer every year!", character: "Dwight Schrute" },
+];

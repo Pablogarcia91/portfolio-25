@@ -1,58 +1,51 @@
-import { Document, Font, Link, Page, StyleSheet, Text, View, renderToBuffer } from '@react-pdf/renderer';
+import path from 'node:path';
+import { Document, Font, Image, Link, Page, StyleSheet, Text, View, renderToBuffer } from '@react-pdf/renderer';
 import { contact, education, experience, languages, now } from '@/lib/content';
 
-// /cv.pdf: a plain black-and-white CV built from the same data as the site, so it
-// never drifts from About. Rendered once at build time and served as a static file.
+// /cv.pdf: the CV in the look of the site.
+// Same data, real text (so recruiting software can read it) and white paper to print on.
 export const dynamic = 'force-static';
 
 const SITE = 'pgarciadesign.org';
+const asset = (name: string) => path.join(process.cwd(), 'app/cv.pdf/assets', name);
 
-// Whole words only: no automatic hyphenation in the descriptions
 Font.registerHyphenationCallback((word) => [word]);
+Font.register({
+  family: 'Poster',
+  fonts: [{ src: asset('poster-400.ttf'), fontWeight: 400 }, { src: asset('poster-800.ttf'), fontWeight: 800 }],
+});
+Font.register({
+  family: 'Schibsted',
+  fonts: [{ src: asset('text-400.ttf'), fontWeight: 400 }, { src: asset('text-600.ttf'), fontWeight: 600 }],
+});
 
-const INK = '#000000';
-const MUTED = '#555555';
+const INK = '#1c1c1c';
+const MUTED = '#5c5c56';
+const PAPER = '#f6f5ef';
+const LIME = '#cdeb77';
+const SIDE = 44;
 
 const s = StyleSheet.create({
-  page: {
-    paddingTop: 48,
-    paddingBottom: 56,
-    paddingHorizontal: 52,
-    fontFamily: 'Helvetica',
-    fontSize: 9.5,
-    lineHeight: 1.45,
-    color: INK,
-  },
-  name: { fontFamily: 'Helvetica-Bold', fontSize: 22, lineHeight: 1.1 },
-  title: { marginTop: 6, fontSize: 11 },
-  contacts: { marginTop: 10, flexDirection: 'row', flexWrap: 'wrap', fontSize: 9 },
-  contactLink: { color: INK, textDecoration: 'none' },
-  sep: { marginHorizontal: 6, color: MUTED },
-  section: {
-    flexDirection: 'row',
-    marginTop: 20,
-    paddingTop: 12,
-    borderTopWidth: 0.5,
-    borderTopColor: INK,
-  },
-  label: { width: 96, fontFamily: 'Helvetica-Bold', fontSize: 10 },
+  page: { paddingTop: 44, paddingBottom: 52, fontFamily: 'Schibsted', fontSize: 9.3, lineHeight: 1.45, color: INK },
+  strip: { position: 'absolute', top: 0, left: 0, width: 595.28, height: 14 },
+  // Pulled up over the page padding and the strip, so the heat reaches the paper's edge
+  hero: { marginTop: -44, height: 196, paddingHorizontal: SIDE, paddingTop: 34, backgroundColor: INK, color: PAPER },
+  heat: { position: 'absolute', top: 0, left: 0, width: 595.28, height: 196, objectFit: 'cover' },
+  name: { fontFamily: 'Poster', fontWeight: 800, fontSize: 58, lineHeight: 1, letterSpacing: -0.8 },
+  role: { marginTop: 4, fontFamily: 'Poster', fontWeight: 400, fontSize: 25, lineHeight: 1.1, letterSpacing: -0.3, color: LIME },
+  contacts: { marginTop: 18, flexDirection: 'row', flexWrap: 'wrap', width: 330, fontSize: 9 },
+  contact: { width: 165, marginBottom: 3, color: PAPER, textDecoration: 'none' },
+  section: { flexDirection: 'row', marginTop: 20, paddingHorizontal: SIDE },
+  label: { width: 112, fontFamily: 'Poster', fontWeight: 800, fontSize: 17, lineHeight: 1, letterSpacing: -0.2 },
   body: { flex: 1 },
-  item: { marginBottom: 12 },
-  itemLast: { marginBottom: 0 },
   row: { flexDirection: 'row', justifyContent: 'space-between' },
-  strong: { fontFamily: 'Helvetica-Bold', fontSize: 10 },
+  strong: { fontWeight: 600, fontSize: 10.5, lineHeight: 1.3 },
   meta: { color: MUTED, fontSize: 9 },
-  text: { marginTop: 3, color: '#222222' },
+  text: { marginTop: 3 },
+  lead: { fontSize: 11.5, lineHeight: 1.45 },
   footer: {
-    // react-pdf misplaces `bottom` on fixed elements, so pin from the top of the A4 page
-    position: 'absolute',
-    top: 806,
-    left: 52,
-    right: 52,
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    fontSize: 8,
-    color: MUTED,
+    position: 'absolute', top: 808, left: SIDE, right: SIDE,
+    flexDirection: 'row', justifyContent: 'space-between', fontSize: 8, color: MUTED,
   },
 });
 
@@ -68,35 +61,33 @@ function Section({ label, children }: { label: string; children: React.ReactNode
 function Cv() {
   const contacts = [
     { label: contact.email, href: `mailto:${contact.email}` },
+    { label: SITE, href: `https://${SITE}` },
     { label: `linkedin.com/in/${contact.linkedin.handle}`, href: contact.linkedin.url },
     { label: `github.com/${contact.github.handle}`, href: contact.github.url },
-    { label: SITE, href: `https://${SITE}` },
   ];
 
   return (
     <Document title="Pablo García CV" author="Pablo García" subject={`${now.role} CV`} language="en">
       <Page size="A4" style={s.page}>
+        {/* eslint-disable-next-line jsx-a11y/alt-text -- a PDF image, purely decorative */}
+        <Image src={asset('strip.jpg')} style={s.strip} fixed />
         <View style={s.footer} fixed>
-          <Text>Pablo García · {SITE}</Text>
+          <Text>Pablo García, {SITE}</Text>
           <Text render={({ pageNumber, totalPages }) => `${pageNumber} / ${totalPages}`} />
         </View>
-        <Text style={s.name}>Pablo García</Text>
-        <Text style={s.title}>
-          {now.role} · {now.city}, Spain
-        </Text>
-        <View style={s.contacts}>
-          {contacts.map((c, i) => (
-            <View key={c.href} style={{ flexDirection: 'row' }}>
-              {i > 0 ? <Text style={s.sep}>·</Text> : null}
-              <Link src={c.href} style={s.contactLink}>
-                {c.label}
-              </Link>
-            </View>
-          ))}
+
+        <View style={s.hero}>
+          {/* eslint-disable-next-line jsx-a11y/alt-text -- a PDF image, purely decorative */}
+          <Image src={asset('heat.jpg')} style={s.heat} />
+          <Text style={s.name}>Pablo García</Text>
+          <Text style={s.role}>{now.role}, {now.city}</Text>
+          <View style={s.contacts}>
+            {contacts.map((c) => <Link key={c.href} src={c.href} style={s.contact}>{c.label}</Link>)}
+          </View>
         </View>
 
         <Section label="Profile">
-          <Text>
+          <Text style={s.lead}>
             I find the gap between how systems work and how people actually think, then close it. Experience with
             startups and established companies across fintech, energy and marketplaces, in small and large teams.
           </Text>
@@ -104,23 +95,20 @@ function Cv() {
 
         <Section label="Experience">
           {experience.map((job, i) => (
-            <View key={job.role + job.company} style={i === experience.length - 1 ? s.itemLast : s.item} wrap={false}>
+            <View key={job.role + job.company} style={{ marginBottom: i === experience.length - 1 ? 0 : 11 }} wrap={false}>
               <View style={s.row}>
-                <Text style={s.strong}>{job.role}</Text>
+                <Text style={s.strong}>{job.company}</Text>
                 <Text style={s.meta}>{job.period}</Text>
               </View>
-              <Text style={s.meta}>
-                {job.company}
-                {job.location ? ` · ${job.location}` : ''}
-              </Text>
+              <Text style={s.meta}>{job.role}{job.location ? `, ${job.location}` : ''}</Text>
               <Text style={s.text}>{job.description}</Text>
             </View>
           ))}
         </Section>
 
         <Section label="Education">
-          {education.map((edu, i) => (
-            <View key={edu.title} style={i === education.length - 1 ? s.itemLast : { marginBottom: 8 }} wrap={false}>
+          {education.map((edu) => (
+            <View key={edu.title} style={{ marginBottom: 8 }} wrap={false}>
               <View style={s.row}>
                 <Text style={[s.strong, { flex: 1, paddingRight: 16 }]}>{edu.title}</Text>
                 <Text style={s.meta}>{edu.year}</Text>
@@ -132,13 +120,12 @@ function Cv() {
 
         <Section label="Languages">
           {languages.map((lang) => (
-            <View key={lang.name} style={[s.row, { justifyContent: 'flex-start', marginBottom: 2 }]}>
-              <Text style={[s.strong, { width: 120 }]}>{lang.name}</Text>
+            <View key={lang.name} style={{ flexDirection: 'row', marginBottom: 2 }}>
+              <Text style={[s.strong, { width: 110 }]}>{lang.name}</Text>
               <Text>{lang.level}</Text>
             </View>
           ))}
         </Section>
-
       </Page>
     </Document>
   );
@@ -147,9 +134,6 @@ function Cv() {
 export async function GET() {
   const pdf = await renderToBuffer(<Cv />);
   return new Response(new Uint8Array(pdf), {
-    headers: {
-      'Content-Type': 'application/pdf',
-      'Content-Disposition': 'inline; filename="Pablo_Garcia_CV.pdf"',
-    },
+    headers: { 'Content-Type': 'application/pdf', 'Content-Disposition': 'inline; filename="Pablo_Garcia_CV.pdf"' },
   });
 }

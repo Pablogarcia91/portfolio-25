@@ -191,14 +191,21 @@ html.dark {
   filter: blur(0);
 }
 
-/* Rotating bio text */
+/* Rotating bio text: the old line leaves upwards (quick), the new one rises from below */
 .text-swap {
   transition: opacity 250ms var(--ease-out), filter 250ms var(--ease-out), translate 250ms var(--ease-out);
 }
-.text-swap[data-visible="false"] {
+.text-swap[data-state="out"] {
   opacity: 0;
   filter: blur(4px);
   translate: 0 -4px;
+  transition-duration: 180ms;
+}
+.text-swap[data-state="below"] {
+  opacity: 0;
+  filter: blur(4px);
+  translate: 0 4px;
+  transition: none;
 }
 
 /* Nav underline that draws in from the left */
@@ -241,8 +248,11 @@ html.dark {
     background-size: 100% 1px, 100% 1px;
   }
   .group:hover .arrow-nudge--right { translate: 3px 0; }
+  .group:hover .arrow-nudge--left { translate: -3px 0; }
   .group:hover .arrow-nudge--up { translate: 2px -2px; }
-  .lift:hover { translate: 0 -2px; }
+  /* Work cards: the screen rises a little out of its panel (transform, so it never
+     fights the scroll-linked translate below) */
+  .group:hover .work-panel > .screen { transform: translateY(-6px); }
 }
 
 /* Small controls keep their look but get a 44px-tall touch target */
@@ -253,6 +263,11 @@ html.dark {
   content: "";
   position: absolute;
   inset: -4px 0;
+}
+/* Round icon buttons grow on every side, so a 36px icon still gets a 44px target */
+.hit-all::before {
+  inset: -4px;
+  border-radius: 999px;
 }
 
 /* Arrow nudge inside links */
@@ -267,7 +282,7 @@ html.dark {
   -webkit-mask-image: linear-gradient(to bottom, rgb(0 0 0 / 0.65), transparent 80%);
 }
 
-/* One-off staggered entrance for the home intro */
+/* Rows revealed by "View more" (and the timeline's era line) land with a short stagger */
 @keyframes row-in {
   from {
     opacity: 0;
@@ -275,7 +290,7 @@ html.dark {
   }
 }
 .enter {
-  animation: row-in 420ms var(--ease-out) both;
+  animation: row-in 260ms var(--ease-out) both;
   animation-delay: calc(var(--i, 0) * 40ms);
 }
 
@@ -301,35 +316,48 @@ html.dark {
 }
 
 
-@keyframes flip-in {
-  0% {
-    transform: rotateX(-90deg);
-    opacity: 0;
-  }
-  40% {
-    opacity: 1;
-  }
-  70% {
-    transform: rotateX(5deg);
-  }
-  100% {
-    transform: rotateX(0deg);
-    opacity: 1;
-  }
+/* Page titles flip in letter by letter (components/flip-text.tsx). Words never break,
+   letters wait hidden only when JS runs, and if the script never hydrates they show
+   anyway after 2.5s. Same strong ease-out as the rest of the site, no overshoot. */
+.flip-word {
+  display: inline-block;
+  white-space: nowrap;
+  perspective: 500px;
 }
-
 .flip-char {
   display: inline-block;
-  animation: flip-in 0.4s ease forwards;
-  opacity: 0;
   transform-origin: bottom center;
   backface-visibility: hidden;
 }
+.js .flip[data-phase="wait"] .flip-char {
+  opacity: 0;
+}
+.js .flip[data-phase="wait"]:not([data-ready]) .flip-char {
+  animation: flip-fallback 0s 2.5s forwards;
+}
+.flip[data-phase="flip"] .flip-char {
+  animation: flip-in 480ms var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 22ms);
+}
+@keyframes flip-in {
+  from {
+    opacity: 0;
+    transform: rotateX(-80deg);
+  }
+}
+@keyframes flip-fallback {
+  to {
+    opacity: 1;
+  }
+}
 
 @media (prefers-reduced-motion: reduce) {
-  .flip-char {
-    animation: none;
+  .js .flip[data-phase="wait"] .flip-char {
     opacity: 1;
+    animation: none;
+  }
+  .flip[data-phase="flip"] .flip-char {
+    animation: none;
   }
 }
 
@@ -360,7 +388,7 @@ html.dark {
 }
 
 ::view-transition-old(.page-exit) {
-  animation: 140ms ease-in both t-page-out;
+  animation: 140ms var(--ease-out) both t-page-out;
 }
 
 ::view-transition-new(.page-enter) {
@@ -382,7 +410,7 @@ html.dark {
   }
 }
 
-/* Icon Swap */
+/* Icon swap: the new icon arrives from a blur (used by the copy-email button) */
 @keyframes t-icon-in {
   from {
     opacity: 0;
@@ -391,25 +419,12 @@ html.dark {
   }
 }
 
-@keyframes t-icon-out {
-  to {
-    opacity: 0;
-    filter: blur(4px);
-    transform: scale(0.8);
-  }
-}
-
 .t-icon-in {
-  animation: 200ms ease-out both t-icon-in;
-}
-
-.t-icon-out {
-  animation: 150ms ease-in both t-icon-out;
+  animation: 200ms var(--ease-out) both t-icon-in;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .t-icon-in,
-  .t-icon-out {
+  .t-icon-in {
     animation: none;
   }
 }
@@ -446,31 +461,11 @@ html.dark {
   border-radius: 12px 12px 0 0;
   background: #fff;
   box-shadow: 0 1px 2px rgb(0 0 0 / 0.06), 0 12px 32px rgb(31 27 22 / 0.12);
+  transition: transform 320ms var(--ease-out);
 }
 .screen > img {
   position: absolute;
   max-width: none;
-}
-
-/* Unpublished case study: neutral hatched panel (tramado), screen greyed out */
-.work-panel.is-soon {
-  background-color: var(--v3-raised);
-  background-image: repeating-linear-gradient(
-    -45deg,
-    color-mix(in srgb, var(--v3-fg) 10%, transparent) 0 1px,
-    transparent 1px 8px
-  );
-}
-.work-panel.is-soon > .screen {
-  filter: grayscale(1);
-  opacity: 0.5;
-  box-shadow: 0 1px 2px rgb(0 0 0 / 0.05);
-}
-.dark .work-panel.is-soon {
-  background-color: var(--v3-card);
-}
-.dark .work-panel.is-soon > .screen {
-  opacity: 0.32;
 }
 
 /* Hero: one authored entrance. Text leads, then the tiles land */
@@ -490,6 +485,8 @@ html.dark {
   background-color: var(--v3-accent);
   color: #1f1b16;
   --v3-line: rgb(31 27 22 / 0.18);
+  /* Focus rings use the accent ink, invisible on orange: switch it to ink here */
+  --v3-accent-ink: #1f1b16;
 }
 .band ::selection {
   background: rgb(31 27 22 / 0.18);
@@ -507,9 +504,6 @@ html.dark {
 @media (prefers-reduced-motion: reduce) {
   .rise {
     animation: none;
-  }
-  .lift {
-    transition: none;
   }
 }
 
@@ -575,5 +569,257 @@ html.dark {
       animation-timeline: --work-panel;
       animation-range: entry 0% cover 45%;
     }
+  }
+}
+
+/* Before AI / After AI timeline (local prototype, components/ai-timeline.tsx).
+   The needle is moved by JS (1:1 while dragging, a spring after), so it has no CSS
+   transition. Everything here answers to the year: opacity and scale only, short. */
+.ai-strip {
+  cursor: pointer;
+  touch-action: pan-y; /* vertical swipes still scroll the page on phones */
+}
+.ai-strip[data-dragging] {
+  cursor: grabbing;
+}
+.ai-strip:focus-visible {
+  outline-offset: 6px;
+}
+.ai-zone {
+  background: color-mix(in srgb, var(--v3-accent) 10%, transparent);
+  transition: background-color 240ms var(--ease-out);
+}
+.ai-timeline[data-era="after"] .ai-zone {
+  background: color-mix(in srgb, var(--v3-accent) 18%, transparent);
+}
+.ai-bar,
+.ai-dot {
+  opacity: 0.45;
+  transition: opacity 150ms ease, scale 200ms var(--ease-out);
+}
+.ai-bar[data-on],
+.ai-dot[data-on] {
+  opacity: 1;
+}
+.ai-dot[data-on] {
+  scale: 1.35;
+}
+.ai-needle {
+  will-change: transform;
+}
+.ai-knob {
+  box-shadow: 0 0 0 3px var(--v3-bg);
+  transition: scale 150ms var(--ease-out);
+}
+.ai-strip[data-dragging] .ai-knob {
+  scale: 1.25;
+}
+/* Hover preview: only where there is a real hover */
+.ai-ghost {
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .ai-ghost[data-show="true"] {
+    opacity: 1;
+  }
+}
+.ai-strip[data-dragging] .ai-ghost {
+  opacity: 0;
+}
+.ai-tick {
+  transition: color 150ms ease;
+}
+.ai-tick[data-on] {
+  color: var(--v3-fg);
+  font-weight: 500;
+}
+/* The year rolls the way the needle moved: later years come up from below */
+@keyframes year-up {
+  from {
+    opacity: 0;
+    translate: 0 45%;
+  }
+}
+@keyframes year-down {
+  from {
+    opacity: 0;
+    translate: 0 -45%;
+  }
+}
+.year-roll[data-dir="up"] {
+  animation: year-up 160ms var(--ease-out) both;
+}
+.year-roll[data-dir="down"] {
+  animation: year-down 160ms var(--ease-out) both;
+}
+/* Crossing the AI line: the label pops once */
+@keyframes ai-pop {
+  40% {
+    scale: 1.35;
+  }
+}
+.ai-label {
+  transform-origin: left bottom;
+  animation: ai-pop 320ms var(--ease-out);
+}
+/* Era switch: one thumb slides between the two, and turns orange on the After side */
+.era-thumb {
+  background: var(--v3-card);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
+  transition: translate 260ms var(--ease-out), background-color 260ms var(--ease-out);
+}
+.ai-timeline[data-era="after"] .era-thumb {
+  translate: 100% 0;
+  background: var(--v3-accent);
+}
+.era-seg {
+  color: var(--v3-fg-2);
+  transition: color 200ms ease;
+}
+.era-seg[aria-pressed="true"] {
+  color: var(--v3-fg);
+}
+.ai-timeline[data-era="after"] .era-seg[aria-pressed="true"] {
+  color: #1f1b16;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ai-zone,
+  .ai-bar,
+  .ai-dot,
+  .ai-knob,
+  .ai-ghost,
+  .ai-tick,
+  .era-thumb,
+  .era-seg {
+    transition: none;
+  }
+  .year-roll,
+  .ai-label {
+    animation: none;
+  }
+}
+.era-tab {
+  color: var(--v3-fg-2);
+  transition: background-color 150ms ease, color 150ms ease, scale 150ms var(--ease-out);
+}
+.era-tab:active {
+  scale: 0.96;
+}
+.era-tab[aria-pressed="true"] {
+  background: var(--v3-card);
+  color: var(--v3-fg);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
+}
+@media (prefers-reduced-motion: reduce) {
+  .era-tab {
+    transition: none;
+  }
+}
+
+/* Before AI / After AI comparison slider (local prototype, components/era-slider.tsx).
+   Before AI is the Figma years: a dotted canvas. After AI is the build years: a dark
+   surface, the accent marks the line. The layer on top is clipped at --pos; the line
+   follows the pointer 1:1 while dragging and eases on click, keyboard and buttons. */
+.era-stage {
+  touch-action: pan-y;
+  cursor: ew-resize;
+  box-shadow: inset 0 0 0 1px var(--v3-line);
+}
+.era-stage:focus-visible {
+  outline: none;
+}
+.era-stage:focus-visible .era-grip {
+  box-shadow: 0 0 0 2px var(--v3-bg), 0 0 0 4px var(--v3-accent-ink);
+}
+.era-layer--before {
+  background-color: var(--v3-raised);
+  background-image: radial-gradient(color-mix(in srgb, var(--v3-fg) 16%, transparent) 1px, transparent 1.4px);
+  background-size: 16px 16px;
+  color: var(--v3-fg);
+}
+.era-layer--before .era-card {
+  background: var(--v3-card);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.06);
+}
+.era-layer--before .era-muted {
+  color: var(--v3-fg-3);
+}
+.era-layer--before .era-well {
+  background: var(--v3-raised);
+}
+.era-layer--after {
+  background: #151514;
+  color: #f4f4f1;
+}
+.dark .era-layer--after {
+  background: #0c0c0b;
+}
+.era-layer--after .era-card {
+  background: #222220;
+}
+.era-layer--after .era-muted {
+  color: rgb(244 244 241 / 0.6);
+}
+.era-layer--after .era-well {
+  background: #2c2c29;
+}
+.era-chip {
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 28px;
+  padding-inline: 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.era-layer--before .era-chip {
+  background: var(--v3-card);
+  color: var(--v3-fg);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
+}
+.era-layer--after .era-chip {
+  background: var(--v3-accent);
+  color: #1f1b16;
+}
+.era-before {
+  clip-path: inset(0 calc(100% - var(--pos)) 0 0);
+  transition: clip-path 420ms var(--ease-out);
+}
+.era-divider {
+  translate: var(--pos) 0;
+  transition: translate 420ms var(--ease-out);
+}
+.era-stage[data-dragging] .era-before,
+.era-stage[data-dragging] .era-divider {
+  transition: none;
+}
+.era-grip {
+  background: var(--v3-card);
+  color: var(--v3-fg);
+  box-shadow: 0 0 0 2px var(--v3-accent), 0 4px 12px rgb(0 0 0 / 0.18);
+  transition: scale 150ms var(--ease-out);
+}
+.era-stage[data-dragging] .era-grip {
+  scale: 1.08;
+}
+.era-col {
+  transition: opacity 200ms ease;
+}
+.era-col[data-dim] {
+  opacity: 0.45;
+}
+.era-slider[data-mode="after"] .era-tab[aria-pressed="true"] {
+  background: var(--v3-accent);
+  color: #1f1b16;
+}
+@media (prefers-reduced-motion: reduce) {
+  .era-before,
+  .era-divider,
+  .era-grip,
+  .era-col {
+    transition: none;
   }
 }

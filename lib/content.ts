@@ -12,7 +12,7 @@ export const selectedWork = [
     image: '/selected-work/Vega.png',
   },
   {
-    title: 'Energy storage',
+    title: 'Energy Storage',
     description: 'Designed the battery management interface of an energy storage plant, so operators can run charge cycles and keep the plant efficient',
     slug: 'energy-platform',
     tag: 'Energy',
@@ -71,7 +71,7 @@ export const experience = [
     role: 'Product Designer',
     company: 'Creditas',
     location: 'Brazil',
-    description: 'Led research and continuous discovery alongside Product and Engineering teams across Valencia and São Paulo. Designed navigation flows and prototypes, validated them with real users, and tracked results against key metrics.',
+    description: 'Led research and continuous discovery alongside Product and Engineering teams across València and São Paulo. Designed navigation flows and prototypes, validated them with real users, and tracked results against key metrics.',
   },
   {
     period: '2019–2021',
@@ -87,13 +87,13 @@ export const experience = [
   },
   {
     period: '2017–2018',
-    role: 'Visual web designer',
+    role: 'Visual Web Designer',
     company: 'Flashback group',
     description: 'Handled graphic design across on- and offline formats, from advertising pieces to online campaigns. Designed, laid out, and built web pages with HTML5, CSS3, WordPress, and PHP, plus branding and web support.',
   },
   {
     period: '2015–2017',
-    role: 'Visual web designer',
+    role: 'Visual Web Designer',
     company: 'Cuatroochenta',
     description: 'Designed graphic pieces for Google Ads and social media campaigns, plus web components for client sites. Built and laid out web pages with HTML5, CSS3, WordPress, and PHP.',
   },
@@ -107,9 +107,9 @@ export const education = [
 
 export const languages = [
   { name: 'English', level: 'Upper Intermediate (B2)' },
-  { name: 'Español', level: 'Nativo' },
-  { name: 'Português', level: 'Nível Profissional' },
-  { name: 'Valencià/Català', level: 'Natiu' },
+  { name: 'Spanish', level: 'Native' },
+  { name: 'Portuguese', level: 'Professional working proficiency' },
+  { name: 'Valencian/Catalan', level: 'Native' },
 ];
 
 export const rotatingTexts = [

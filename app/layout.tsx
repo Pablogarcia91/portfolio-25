@@ -19,6 +19,9 @@ const bricolage = Bricolage_Grotesque({
   display: "swap",
 });
 
+// The classic pages only open locally now (see next.config.ts), and so do their header and footer
+const classic = process.env.NODE_ENV !== "production";
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://pgarciadesign.org"),
   title: {
@@ -42,12 +45,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="scroll-smooth" suppressHydrationWarning>
+    // Smooth scroll for in-page anchors only: data-scroll-behavior lets Next turn it off
+    // while changing pages, so a new page starts at the top instead of gliding there
+    <html lang="en" className="motion-safe:scroll-smooth" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
-        {/* Applies the saved theme (or the system one on first visit) before paint */}
+        {/* Before paint: marks that JS runs (title letters may wait hidden for their flip) and
+            applies the saved theme, or the system one on the first visit */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}})()`,
+            __html: `(function(){document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}})()`,
           }}
         />
       </head>
@@ -59,11 +65,11 @@ export default function RootLayout({
           Skip to content
         </a>
         <GoogleAnalytics measurementId="G-V28NP3XGZ8" />
-        <SiteHeader />
+        {classic && <SiteHeader />}
         <div id="content" tabIndex={-1} className="outline-none">
           {children}
         </div>
-        <SiteFooter />
+        {classic && <SiteFooter />}
       </body>
     </html>
   );
