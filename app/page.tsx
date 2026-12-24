@@ -5,7 +5,7 @@ import { AskShell } from '@/components/ask/shell';
 import { anyOf, greetings, intros } from '@/lib/ask';
 
 // The work as tiles, everything else through a conversation
-const shared = 'Hello, I’m Pablo. Ask me anything. PS: I can’t see the future yet';
+const shared = 'Hello, I’m Pablo. Ask me anything';
 const description = 'Senior product designer in València. This is my CV, except that it answers back.';
 
 export const metadata: Metadata = {

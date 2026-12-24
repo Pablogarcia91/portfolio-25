@@ -72,21 +72,20 @@ html:has(.ask) { color-scheme: dark; scrollbar-color: #5b5b58 transparent; }
 /* Tailwind leaves the arrow cursor on buttons */
 .ask button:not(:disabled) { cursor: pointer; }
 
-/* Footer: a quiet dark bar under a white hairline, so it reads over any colour of the heat */
-.ask-foot {
-  position: relative; display: flex; align-items: center; justify-content: space-between; gap: 8px 24px; min-height: 72px;
-  padding: 10px clamp(20px, 4vw, 48px) max(10px, env(safe-area-inset-bottom));
-  border-top: 1px solid rgb(255 255 255 / 0.4); background: rgb(28 28 28 / 0.82); font-size: 14px;
+/* Footer: small print in one line. The colours run on behind it, so it sits on a plate, like the header */
+.ask { --foot: calc(68px + env(safe-area-inset-bottom)); }
+.ask-foot { position: relative; z-index: 11; display: grid; place-items: center; height: var(--foot); padding-bottom: env(safe-area-inset-bottom); }
+.ask-foot > div {
+  display: flex; align-items: center; gap: 20px; height: 36px; padding: 0 16px; border-radius: 99px;
+  background: rgb(28 28 28 / 0.82); font-size: 13px; white-space: nowrap; color: var(--ink-2);
 }
-.ask-foot p { color: var(--ink-2); }
-.ask-foot p span:first-child { color: var(--ink); font-weight: 600; }
-.ask-foot p span + span::before { content: "·"; margin-inline: 4px 8px; }
-.ask-foot ul { display: flex; gap: 4px; margin-right: -12px; }
-.ask-foot a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 99px; transition: color 200ms, background-color 200ms; }
-.ask-foot svg { stroke-width: 1.75; }
+.ask-foot ul { display: flex; gap: 14px; }
+.ask-foot a { position: relative; display: flex; align-items: center; height: 36px; transition: color 200ms; }
+.ask-foot a::before { content: ""; position: absolute; inset: -4px -7px; }
+@media (max-width: 360px) { .ask-foot > div { gap: 12px; padding: 0 12px; font-size: 12px; } .ask-foot ul { gap: 11px; } }
 
 /* Page not found */
-.ask-lost { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; min-height: calc(100dvh - 73px); padding: 40px 20px; text-align: center; }
+.ask-lost { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; min-height: calc(100dvh - var(--foot)); padding: 40px 20px; text-align: center; }
 .ask-lost h1 { font-family: var(--poster); font-stretch: 75%; font-weight: 800; font-size: clamp(3rem, 12vw, 7.5rem); line-height: 0.9; letter-spacing: -0.012em; }
 .ask-lost p { max-width: 26em; font-size: 19px; text-wrap: balance; }
 
@@ -344,6 +343,12 @@ li:nth-child(4) > .ask-tile .ask-tile-icons { animation-delay: -3.4s; }
 .ask-text { max-width: 36em; font-size: 19px; line-height: 1.5; white-space: pre-line; }
 @keyframes ask-word { from { opacity: 0; filter: blur(5px); } }
 .ask-text span { animation: ask-word 420ms var(--ease-out); }
+.ask-by { margin-top: 12px; font-size: 14px; color: var(--ink-2); }
+.ask-wait { display: flex; gap: 6px; align-items: center; height: 28px; }
+.ask-wait i { width: 8px; height: 8px; border-radius: 50%; background: var(--lime); animation: ask-wait 1.4s ease-in-out infinite; }
+.ask-wait i:nth-of-type(2) { animation-delay: 160ms; }
+.ask-wait i:nth-of-type(3) { animation-delay: 320ms; }
+@keyframes ask-wait { 0%, 70%, 100% { opacity: 0.3; } 35% { opacity: 1; } }
 @keyframes ask-rise { from { opacity: 0; translate: 0 14px; } }
 .ask-block { margin-top: 28px; animation: ask-rise 520ms var(--ease-out); }
 .ask-block .ask-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -366,10 +371,11 @@ li:nth-child(4) > .ask-tile .ask-tile-icons { animation-delay: -3.4s; }
   .ask-dock { padding-top: 28px; }
   .ask-dock::before { display: none; }
   .ask-dock-heat {
-    display: block; position: absolute; inset: -20px -20px 0; z-index: -1;
+    /* It runs on behind the footer, so there is no edge between them */
+    display: block; position: absolute; inset: -20px -20px calc(-1 * var(--foot)); z-index: -1;
     mask-image: linear-gradient(transparent, #000 44px);
   }
-  .ask-dock p { width: fit-content; margin-inline: auto; padding: 3px 12px; border-radius: 99px; background: #1c1c1c; }
+  .ask-dock p { display: none; }
 }
 
 .ask-block h3 { margin: 32px 0 4px; font-size: 19px; font-weight: 600; }
@@ -418,13 +424,18 @@ li:nth-child(4) > .ask-tile .ask-tile-icons { animation-delay: -3.4s; }
 .ask-story {
   position: relative; isolation: isolate; overflow: hidden;
   display: flex; flex-direction: column;
-  /* As tall as the screen allows, so the whole card shows between the question and the field */
-  width: min(100%, 380px); height: clamp(430px, 100dvh - 350px, 560px); padding: 18px 22px 22px; border-radius: 16px; background: #1c1c1c;
+  /* Nearly the whole screen: only the question above and the way down below */
+  width: min(100%, 400px); height: clamp(400px, 100dvh - 196px, 680px); padding: 18px 22px 22px; border-radius: 16px; background: #1c1c1c;
 }
 .ask-turn[data-block="wrapped"] { text-align: center; }
-.ask-turn[data-block="wrapped"] .ask-text { margin-inline: auto; }
+.ask-turn[data-block="wrapped"] { padding-top: 12px; }
+.ask-turn[data-block="wrapped"] h2 { font-size: 28px; }
+.ask-turn[data-block="wrapped"] .ask-answer { margin-top: 0; }
 .ask-turn[data-block="wrapped"] .ask-chips { justify-content: center; }
-.ask-turn[data-block="wrapped"] .ask-block { margin-top: 20px; }
+/* The cards own the screen, and the chat waits below it */
+.ask-turn[data-block="wrapped"] .ask-block { display: grid; align-content: center; min-height: calc(100dvh - 130px); margin-top: 14px; }
+.ask-thread[data-stage="true"] .ask-dock { position: relative; }
+.ask-more { display: grid; place-items: center; width: 44px; height: 44px; margin: 4px auto 0; border-radius: 50%; color: var(--ink-2); transition: color 200ms; }
 .ask-story { margin-inline: auto; text-align: left; }
 .ask-story-bars { display: flex; gap: 4px; }
 .ask-story-bars > span { flex: 1; height: 3px; overflow: hidden; border-radius: 2px; background: rgb(246 245 239 / 0.28); }
@@ -446,7 +457,8 @@ li:nth-child(4) > .ask-tile .ask-tile-icons { animation-delay: -3.4s; }
 .ask-story-text li { font-size: 34px; line-height: 1.02; }
 
 @media (hover: hover) {
-  .ask-foot a:hover { background: var(--lime); color: #1c1c1c; }
+  .ask-more:hover { color: var(--lime); }
+  .ask-foot a:hover { color: var(--lime); }
   .ask-tile:hover { translate: 0 -6px; box-shadow: 0 0 0 3px var(--lime), 0 18px 36px rgb(0 0 0 / 0.4); }
   .ask-tile:hover .ask-tile-title { color: var(--lime); }
   .ask-tile:hover .ask-tile-extra { opacity: 1; scale: 1; translate: -105% -40%; }
@@ -481,9 +493,6 @@ li:nth-child(4) > .ask-tile .ask-tile-icons { animation-delay: -3.4s; }
   [data-turned="true"] > .ask-polaroid-card { transform: scale(1) rotateY(180deg) rotate(3deg); }
   .ask-polaroid-back { padding: 24px; font-size: 17px; }
   .ask-polaroid-back a { padding: 11px 0; }
-  .ask-lost { min-height: calc(100dvh - 116px); }
-  .ask-foot { flex-direction: column; justify-content: center; padding-block: 16px max(12px, env(safe-area-inset-bottom)); }
-  .ask-foot ul { margin-right: 0; gap: 12px; }
   .ask-title { flex-direction: column; gap: 24px; }
   .ask-title h1 { text-align: center; }
   .ask-title h1 > span:first-child { font-size: clamp(3rem, 15.5vw, 6rem); }

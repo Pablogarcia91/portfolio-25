@@ -1,7 +1,7 @@
 // The answers behind the home page. Everything comes from lib/content.ts and lib/projects.ts:
 // a question is matched to a topic, and the topic returns words plus a block to show.
-// `answer()` is the only entry point, so a language model can replace it later and keep
-// the same blocks as its tools.
+// `answer()` covers the suggested questions. What visitors type goes to Claude (app/api/ask), whose
+// words come back through `fromModel()` with the same blocks; if it fails, `answer()` steps in.
 import { contact, experience, now } from '@/lib/content';
 import { projects } from '@/lib/projects';
 import type { PaletteName } from '@/lib/thermal';
@@ -17,7 +17,7 @@ export type Block =
   | { type: 'wrapped' }
   | { type: 'office' };
 
-export type Answer = { text: string; block?: Block; palette: PaletteName; next: string[] };
+export type Answer = { text: string; block?: Block; palette: PaletteName; next: string[]; ai?: boolean };
 
 // How each project looks and is called on this page
 // `icons`: the main 3D icon of its tile and the small one that pops out on hover
@@ -286,6 +286,53 @@ export function answer(question: string): Answer {
     palette: 'pablo',
     next: starters.slice(0, 3),
   };
+}
+
+// The questions the site itself suggests: they have their own answer and never need the model
+let suggested: Set<string>;
+export function isSuggested(question: string) {
+  suggested ??= new Set([...starters, ...prompts, ...topics.flatMap((t) => t.reply('').next)].map(plain));
+  return suggested.has(plain(question.trim()));
+}
+
+// What the model can show under its words, each with the question that brings that block
+export const shows = {
+  none: '',
+  work: 'Show me your work',
+  experience: 'Where have you worked?',
+  education: 'What did you study?',
+  languages: 'What languages do you speak?',
+  side_projects: 'Show me your side projects',
+  contact: 'How can I contact you?',
+  wrapped: 'Play my career, wrapped',
+  the_office: 'Do you like The Office?',
+  financial_dashboard: looks['Investments-dashboard'].ask,
+  energy_storage: looks['energy-platform'].ask,
+  creditas_auto: looks['cars-marketplace'].ask,
+  lucera_energia: looks['core-platform'].ask,
+};
+export const kinds = ['answer', 'unknown', 'off_topic', 'blocked', 'support'] as const;
+export type ModelReply = { kind: (typeof kinds)[number]; language: 'en' | 'es' | 'other'; text: string; show: keyof typeof shows };
+
+// Written by hand, so the model cannot soften them or go on about it
+const fixed = {
+  blocked: {
+    en: 'Be good to people. Except fascists. Not even a glass of water for them.',
+    es: 'Vale más la pena ser buena gente con la gente. Menos con los fascistas: a esos, ni agua.',
+  },
+  support: {
+    en: 'I am sorry you are going through this. This is only a portfolio, so please talk to someone you trust today. If you are in danger, call your local emergency number: 112 in Europe. In Spain, 024 listens day and night.',
+    es: 'Siento que estés pasando por esto. Esto es solo un portfolio, así que habla hoy con alguien de confianza, por favor. Si estás en peligro, llama al 112. En España, el 024 escucha a cualquier hora.',
+  },
+};
+
+export function fromModel(question: string, { kind, language, text, show }: ModelReply): Answer {
+  if (kind === 'support') return { text: fixed.support[language === 'es' ? 'es' : 'en'], palette: 'pablo', next: [] };
+  if (kind === 'blocked') return { text: fixed.blocked[language === 'es' ? 'es' : 'en'], palette: 'pablo', next: starters.slice(0, 3) };
+  if (!text) return answer(question);
+  if (kind === 'unknown') return { text, block: { type: 'contact', question }, palette: 'pablo', next: starters.slice(0, 3), ai: true };
+  if (show === 'none' || !shows[show]) return { text, palette: 'pablo', next: starters.slice(0, 3), ai: true };
+  return { ...answer(shows[show]), text, ai: true };
 }
 
 // The 3D icon that jumps out of a suggested question: some have their own, the rest take
