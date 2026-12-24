@@ -400,13 +400,13 @@ li:nth-child(4) > .ask-tile .ask-tile-icons { animation-delay: -3.4s; }
 
 .ask-job { border-bottom: 1px solid var(--line); }
 .ask-job summary {
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto 20px; gap: 0 16px; align-items: center;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 100px 20px; gap: 0 16px; align-items: center;
   padding: 14px 0; cursor: pointer; list-style: none;
 }
 .ask-job summary::-webkit-details-marker { display: none; }
 .ask-job-company { font-weight: 600; }
 .ask-job-role, .ask-job-period { color: var(--ink-2); font-size: 15px; }
-.ask-job-period { font-variant-numeric: tabular-nums; }
+.ask-job-period { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
 .ask-job svg { transition: rotate 200ms var(--ease-out); }
 .ask-job[open] svg { rotate: 180deg; }
 .ask-job p { max-width: 38em; padding: 0 36px 18px 0; color: var(--ink-2); }
