@@ -123,18 +123,32 @@ export const rotatingTexts = [
 
 export const sideProjects = [
   {
-    title: 'Beat Weaver',
-    description: 'A keyboard to play around with and make your own beats.',
-    url: 'https://beaver-keyboard.vercel.app/',
-    image: '/side-projects/keyboard-beaver.png',
-    year: '2024',
+    title: 'Tail Light Studio',
+    description: 'Design a car’s tail light in 3D, then take it apart.',
+    url: 'https://tail-light-studio.vercel.app/',
+    image: '/side-projects/tail-light-studio.webp',
+    year: '2026',
   },
   {
-    title: 'Financial Dictionary',
-    description: 'Get familiar with financial terms, one word at a time.',
-    url: 'https://finance-dictionary.vercel.app/',
-    image: '/side-projects/financial-dictionary.png',
-    year: '2024',
+    title: 'Mis Gastos',
+    description: 'The app I made to find out where my salary goes. In Spanish.',
+    url: 'https://gastos-landing.vercel.app/',
+    image: '/side-projects/mis-gastos.webp',
+    year: '2026',
+  },
+  {
+    title: 'Escuela 21',
+    description: 'Learn blackjack from scratch, with chips worth nothing. In Spanish.',
+    url: 'https://escuela-21.vercel.app/',
+    image: '/side-projects/escuela-21.webp',
+    year: '2026',
+  },
+  {
+    title: 'Beaver Keyboard',
+    description: 'A small synth in your browser: beats, melodies and a beaver who listens.',
+    url: 'https://beaver-keyboard.vercel.app/',
+    image: '/side-projects/beaver-keyboard.webp',
+    year: '2026',
   },
   {
     title: 'Flamingos Basketball',

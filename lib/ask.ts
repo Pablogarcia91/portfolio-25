@@ -126,10 +126,10 @@ const topics: Topic[] = [
     }),
   },
   {
-    words: /\b(side projects?|personal projects?|apps?|beats?|beat weaver|keyboard|dictionary|terminal|flamingos|proyectos personales)\b/g,
+    words: /\b(side projects?|personal projects?|apps?|beats?|beaver|keyboard|tail lights?|gastos|escuela 21|blackjack|terminal|flamingos|proyectos personales)\b/g,
     weight: 2,
     reply: () => ({
-      text: 'Things I build outside of work: experiments, tools and fun ideas. All four are live.',
+      text: 'Things I build outside of work: experiments, tools and fun ideas. All six are live.',
       block: { type: 'side' },
       palette: 'sun',
       next: ['Are you a fun guy?', 'How do you use AI?', 'Show me your work'],
